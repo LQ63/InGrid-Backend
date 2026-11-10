@@ -1,0 +1,1878 @@
+{
+    "terms":  [
+                  {
+                      "id":  "ws2026",
+                      "kind":  "WINTERSEMESTER",
+                      "startYear":  2026,
+                      "startDate":  "2026-10-01",
+                      "endDate":  "2027-03-31",
+                      "label":  "WiSe 2026/27"
+                  },
+                  {
+                      "id":  "ss2027",
+                      "kind":  "SOMMERSEMESTER",
+                      "startYear":  2027,
+                      "startDate":  "2027-04-01",
+                      "endDate":  "2027-09-30",
+                      "label":  "SoSe 2027"
+                  }
+              ],
+    "weeks":  {
+                  "ws2026":  [
+                                 {
+                                     "week":  1,
+                                     "calendarWeek":  41,
+                                     "startDate":  "2026-10-05",
+                                     "endDate":  "2026-10-09"
+                                 },
+                                 {
+                                     "week":  2,
+                                     "calendarWeek":  42,
+                                     "startDate":  "2026-10-12",
+                                     "endDate":  "2026-10-16"
+                                 },
+                                 {
+                                     "week":  3,
+                                     "calendarWeek":  43,
+                                     "startDate":  "2026-10-19",
+                                     "endDate":  "2026-10-23"
+                                 },
+                                 {
+                                     "week":  4,
+                                     "calendarWeek":  44,
+                                     "startDate":  "2026-10-26",
+                                     "endDate":  "2026-10-30"
+                                 },
+                                 {
+                                     "week":  5,
+                                     "calendarWeek":  45,
+                                     "startDate":  "2026-11-02",
+                                     "endDate":  "2026-11-06"
+                                 },
+                                 {
+                                     "week":  6,
+                                     "calendarWeek":  46,
+                                     "startDate":  "2026-11-09",
+                                     "endDate":  "2026-11-13"
+                                 },
+                                 {
+                                     "week":  7,
+                                     "calendarWeek":  47,
+                                     "startDate":  "2026-11-16",
+                                     "endDate":  "2026-11-20"
+                                 },
+                                 {
+                                     "week":  8,
+                                     "calendarWeek":  48,
+                                     "startDate":  "2026-11-23",
+                                     "endDate":  "2026-11-27"
+                                 },
+                                 {
+                                     "week":  9,
+                                     "calendarWeek":  49,
+                                     "startDate":  "2026-11-30",
+                                     "endDate":  "2026-12-04"
+                                 },
+                                 {
+                                     "week":  10,
+                                     "calendarWeek":  50,
+                                     "startDate":  "2026-12-07",
+                                     "endDate":  "2026-12-11"
+                                 },
+                                 {
+                                     "week":  11,
+                                     "calendarWeek":  51,
+                                     "startDate":  "2026-12-14",
+                                     "endDate":  "2026-12-18"
+                                 },
+                                 {
+                                     "week":  12,
+                                     "calendarWeek":  1,
+                                     "startDate":  "2027-01-04",
+                                     "endDate":  "2027-01-08"
+                                 },
+                                 {
+                                     "week":  13,
+                                     "calendarWeek":  2,
+                                     "startDate":  "2027-01-11",
+                                     "endDate":  "2027-01-15"
+                                 },
+                                 {
+                                     "week":  14,
+                                     "calendarWeek":  3,
+                                     "startDate":  "2027-01-18",
+                                     "endDate":  "2027-01-22"
+                                 },
+                                 {
+                                     "week":  15,
+                                     "calendarWeek":  4,
+                                     "startDate":  "2027-01-25",
+                                     "endDate":  "2027-01-29"
+                                 }
+                             ],
+                  "ss2027":  [
+                                 {
+                                     "week":  1,
+                                     "calendarWeek":  14,
+                                     "startDate":  "2027-04-05",
+                                     "endDate":  "2027-04-09"
+                                 },
+                                 {
+                                     "week":  2,
+                                     "calendarWeek":  15,
+                                     "startDate":  "2027-04-12",
+                                     "endDate":  "2027-04-16"
+                                 },
+                                 {
+                                     "week":  3,
+                                     "calendarWeek":  16,
+                                     "startDate":  "2027-04-19",
+                                     "endDate":  "2027-04-23"
+                                 },
+                                 {
+                                     "week":  4,
+                                     "calendarWeek":  17,
+                                     "startDate":  "2027-04-26",
+                                     "endDate":  "2027-04-30"
+                                 },
+                                 {
+                                     "week":  5,
+                                     "calendarWeek":  18,
+                                     "startDate":  "2027-05-03",
+                                     "endDate":  "2027-05-07"
+                                 },
+                                 {
+                                     "week":  6,
+                                     "calendarWeek":  19,
+                                     "startDate":  "2027-05-10",
+                                     "endDate":  "2027-05-14"
+                                 },
+                                 {
+                                     "week":  7,
+                                     "calendarWeek":  20,
+                                     "startDate":  "2027-05-17",
+                                     "endDate":  "2027-05-21"
+                                 },
+                                 {
+                                     "week":  8,
+                                     "calendarWeek":  21,
+                                     "startDate":  "2027-05-24",
+                                     "endDate":  "2027-05-28"
+                                 },
+                                 {
+                                     "week":  9,
+                                     "calendarWeek":  22,
+                                     "startDate":  "2027-05-31",
+                                     "endDate":  "2027-06-04"
+                                 },
+                                 {
+                                     "week":  10,
+                                     "calendarWeek":  23,
+                                     "startDate":  "2027-06-07",
+                                     "endDate":  "2027-06-11"
+                                 },
+                                 {
+                                     "week":  11,
+                                     "calendarWeek":  24,
+                                     "startDate":  "2027-06-14",
+                                     "endDate":  "2027-06-18"
+                                 },
+                                 {
+                                     "week":  12,
+                                     "calendarWeek":  25,
+                                     "startDate":  "2027-06-21",
+                                     "endDate":  "2027-06-25"
+                                 },
+                                 {
+                                     "week":  13,
+                                     "calendarWeek":  26,
+                                     "startDate":  "2027-06-28",
+                                     "endDate":  "2027-07-02"
+                                 },
+                                 {
+                                     "week":  14,
+                                     "calendarWeek":  27,
+                                     "startDate":  "2027-07-05",
+                                     "endDate":  "2027-07-09"
+                                 },
+                                 {
+                                     "week":  15,
+                                     "calendarWeek":  28,
+                                     "startDate":  "2027-07-12",
+                                     "endDate":  "2027-07-16"
+                                 }
+                             ]
+              },
+    "timeslots":  [
+                      {
+                          "slot":  0,
+                          "start":  "08:00",
+                          "end":  "09:30"
+                      },
+                      {
+                          "slot":  1,
+                          "start":  "09:45",
+                          "end":  "11:15"
+                      },
+                      {
+                          "slot":  2,
+                          "start":  "11:30",
+                          "end":  "13:00"
+                      },
+                      {
+                          "slot":  3,
+                          "start":  "14:00",
+                          "end":  "15:30"
+                      },
+                      {
+                          "slot":  4,
+                          "start":  "15:45",
+                          "end":  "17:15"
+                      },
+                      {
+                          "slot":  5,
+                          "start":  "17:30",
+                          "end":  "19:00"
+                      }
+                  ],
+    "programs":  [
+                     {
+                         "id":  "inf",
+                         "name":  "Informatik B.Sc.",
+                         "abbreviation":  "INF"
+                     },
+                     {
+                         "id":  "winf",
+                         "name":  "Wirtschaftsinformatik B.Sc.",
+                         "abbreviation":  "WINF"
+                     },
+                     {
+                         "id":  "ds",
+                         "name":  "Data Science M.Sc.",
+                         "abbreviation":  "DS"
+                     }
+                 ],
+    "rooms":  [
+                  {
+                      "id":  "c-0.01",
+                      "name":  "C 0.01",
+                      "building":  "C",
+                      "kind":  "HOERSAAL",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  400
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        },
+                                        {
+                                            "kind":  "STANDMIKROFON",
+                                            "count":  null
+                                        },
+                                        {
+                                            "kind":  "VIDEOKAMERA",
+                                            "count":  null
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "a-1.01",
+                      "name":  "A 1.01",
+                      "building":  "A",
+                      "kind":  "HOERSAAL",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  250
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        },
+                                        {
+                                            "kind":  "STANDMIKROFON",
+                                            "count":  null
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "a-1.02",
+                      "name":  "A 1.02",
+                      "building":  "A",
+                      "kind":  "HOERSAAL",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  150
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        },
+                                        {
+                                            "kind":  "STANDMIKROFON",
+                                            "count":  null
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "c-1.10",
+                      "name":  "C 1.10",
+                      "building":  "C",
+                      "kind":  "HOERSAAL",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  120
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        },
+                                        {
+                                            "kind":  "STANDMIKROFON",
+                                            "count":  null
+                                        },
+                                        {
+                                            "kind":  "VIDEOKAMERA",
+                                            "count":  null
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "c-3.01",
+                      "name":  "C 3.01",
+                      "building":  "C",
+                      "kind":  "SEMINARRAUM",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  60
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        },
+                                        {
+                                            "kind":  "STANDMIKROFON",
+                                            "count":  null
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "c-3.02",
+                      "name":  "C 3.02",
+                      "building":  "C",
+                      "kind":  "SEMINARRAUM",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  45
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "a-2.14",
+                      "name":  "A 2.14",
+                      "building":  "A",
+                      "kind":  "SEMINARRAUM",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  40
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        },
+                                        {
+                                            "kind":  "WHITEBOARD",
+                                            "count":  1
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "a-2.15",
+                      "name":  "A 2.15",
+                      "building":  "A",
+                      "kind":  "SEMINARRAUM",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  30
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        },
+                                        {
+                                            "kind":  "WHITEBOARD",
+                                            "count":  1
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "a-2.16",
+                      "name":  "A 2.16",
+                      "building":  "A",
+                      "kind":  "SEMINARRAUM",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  24
+                                        },
+                                        {
+                                            "kind":  "WHITEBOARD",
+                                            "count":  1
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "b-0.08",
+                      "name":  "B 0.08",
+                      "building":  "B",
+                      "kind":  "PC_POOL",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  36
+                                        },
+                                        {
+                                            "kind":  "WORKSTATION",
+                                            "count":  36
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "b-0.09",
+                      "name":  "B 0.09",
+                      "building":  "B",
+                      "kind":  "PC_POOL",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  24
+                                        },
+                                        {
+                                            "kind":  "WORKSTATION",
+                                            "count":  24
+                                        },
+                                        {
+                                            "kind":  "VIDEOBEAMER",
+                                            "count":  1
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "b-1.20",
+                      "name":  "B 1.20",
+                      "building":  "B",
+                      "kind":  "LABOR",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  20
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  },
+                  {
+                      "id":  "b-1.21",
+                      "name":  "B 1.21",
+                      "building":  "B",
+                      "kind":  "LABOR",
+                      "equipment":  [
+                                        {
+                                            "kind":  "SITZPLAETZE",
+                                            "count":  16
+                                        }
+                                    ],
+                      "managed":  true,
+                      "department":  "Informatik"
+                  }
+              ],
+    "lecturers":  [
+                      {
+                          "id":  "becker",
+                          "firstName":  "Anna",
+                          "lastName":  "Becker",
+                          "title":  "Prof.",
+                          "academicDegree":  "Dr.",
+                          "department":  "Informatik",
+                          "status":  "INTERN",
+                          "unavailable":  [
+                                              {
+                                                  "day":  4,
+                                                  "slot":  3,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  4,
+                                                  "slot":  4,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  4,
+                                                  "slot":  5,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              }
+                                          ]
+                      },
+                      {
+                          "id":  "hartmann",
+                          "firstName":  "Jonas",
+                          "lastName":  "Hartmann",
+                          "title":  "Prof.",
+                          "academicDegree":  "Dr.",
+                          "department":  "Wirtschaftsinformatik",
+                          "status":  "INTERN",
+                          "unavailable":  [
+                                              {
+                                                  "day":  0,
+                                                  "slot":  0,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  0,
+                                                  "slot":  1,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              }
+                                          ]
+                      },
+                      {
+                          "id":  "yilmaz",
+                          "firstName":  "Miriam",
+                          "lastName":  "Yilmaz",
+                          "title":  "Prof.",
+                          "academicDegree":  "Dr.",
+                          "department":  "Informatik",
+                          "status":  "INTERN",
+                          "unavailable":  [
+                                              {
+                                                  "day":  2,
+                                                  "slot":  0,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  2,
+                                                  "slot":  1,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  2,
+                                                  "slot":  2,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              }
+                                          ]
+                      },
+                      {
+                          "id":  "krueger",
+                          "firstName":  "Thomas",
+                          "lastName":  "Krüger",
+                          "title":  "Prof.",
+                          "academicDegree":  "Dr.",
+                          "department":  "Informatik",
+                          "status":  "INTERN",
+                          "unavailable":  [
+                                              {
+                                                  "day":  1,
+                                                  "slot":  4,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  1,
+                                                  "slot":  5,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              }
+                                          ]
+                      },
+                      {
+                          "id":  "wolf",
+                          "firstName":  "Stefan",
+                          "lastName":  "Wolf",
+                          "title":  "Prof.",
+                          "academicDegree":  "Dr.",
+                          "department":  "Informatik",
+                          "status":  "INTERN",
+                          "unavailable":  [
+                                              {
+                                                  "day":  3,
+                                                  "slot":  2,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  3,
+                                                  "slot":  3,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              }
+                                          ]
+                      },
+                      {
+                          "id":  "neumann",
+                          "firstName":  "Sabine",
+                          "lastName":  "Neumann",
+                          "title":  "Prof.",
+                          "academicDegree":  "Dr.",
+                          "department":  "Mathematik",
+                          "status":  "INTERN",
+                          "unavailable":  [
+                                              {
+                                                  "day":  4,
+                                                  "slot":  0,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  4,
+                                                  "slot":  1,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  4,
+                                                  "slot":  2,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              }
+                                          ]
+                      },
+                      {
+                          "id":  "vogt",
+                          "firstName":  "Lena",
+                          "lastName":  "Vogt",
+                          "title":  null,
+                          "academicDegree":  "Dr.",
+                          "department":  "Informatik",
+                          "status":  "INTERN",
+                          "unavailable":  [
+                                              {
+                                                  "day":  0,
+                                                  "slot":  0,
+                                                  "startDate":  "2026-11-16",
+                                                  "endDate":  "2026-11-20",
+                                                  "reason":  "Dienstreise"
+                                              }
+                                          ]
+                      },
+                      {
+                          "id":  "braun",
+                          "firstName":  "Felix",
+                          "lastName":  "Braun",
+                          "title":  null,
+                          "academicDegree":  "Dr.",
+                          "department":  "Wirtschaftsinformatik",
+                          "status":  "INTERN",
+                          "unavailable":  [
+                                              {
+                                                  "day":  0,
+                                                  "slot":  4,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              },
+                                              {
+                                                  "day":  0,
+                                                  "slot":  5,
+                                                  "startDate":  null,
+                                                  "endDate":  null,
+                                                  "reason":  null
+                                              }
+                                          ]
+                      }
+                  ],
+    "cohorts":  [
+                    {
+                        "id":  "inf1",
+                        "programId":  "inf",
+                        "semester":  1,
+                        "termId":  "ws2026",
+                        "students":  180
+                    },
+                    {
+                        "id":  "inf3",
+                        "programId":  "inf",
+                        "semester":  3,
+                        "termId":  "ws2026",
+                        "students":  140
+                    },
+                    {
+                        "id":  "inf5",
+                        "programId":  "inf",
+                        "semester":  5,
+                        "termId":  "ws2026",
+                        "students":  110
+                    },
+                    {
+                        "id":  "winf1",
+                        "programId":  "winf",
+                        "semester":  1,
+                        "termId":  "ws2026",
+                        "students":  90
+                    },
+                    {
+                        "id":  "winf3",
+                        "programId":  "winf",
+                        "semester":  3,
+                        "termId":  "ws2026",
+                        "students":  70
+                    },
+                    {
+                        "id":  "ds1",
+                        "programId":  "ds",
+                        "semester":  1,
+                        "termId":  "ws2026",
+                        "students":  45
+                    }
+                ],
+    "plans":  [
+                  {
+                      "id":  "p1",
+                      "cohortId":  "inf3",
+                      "termId":  "ws2026",
+                      "status":  "IN_BEARBEITUNG",
+                      "updatedAt":  "2026-10-28T14:12:00+01:00"
+                  },
+                  {
+                      "id":  "p2",
+                      "cohortId":  "winf1",
+                      "termId":  "ws2026",
+                      "status":  "IN_BEARBEITUNG",
+                      "updatedAt":  "2026-10-27T09:40:00+01:00"
+                  },
+                  {
+                      "id":  "p3",
+                      "cohortId":  "ds1",
+                      "termId":  "ws2026",
+                      "status":  "ZUR_FREIGABE",
+                      "updatedAt":  "2026-10-21T16:05:00+02:00"
+                  }
+              ],
+    "courses":  [
+                    {
+                        "id":  "e1",
+                        "number":  null,
+                        "title":  "Algorithmen und Datenstrukturen",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  140,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "becker",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          },
+                                          {
+                                              "lecturerId":  "vogt",
+                                              "swsShare":  1,
+                                              "order":  2,
+                                              "responsible":  false
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf3"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e2",
+                        "number":  null,
+                        "title":  "Algorithmen und Datenstrukturen",
+                        "abbreviation":  null,
+                        "courseType":  "UEBUNG",
+                        "sws":  2,
+                        "groups":  4,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  35,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "vogt",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf3"
+                                      ],
+                        "parentId":  "e1"
+                    },
+                    {
+                        "id":  "e3",
+                        "number":  null,
+                        "title":  "Datenbanksysteme",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  140,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "hartmann",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf3"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e4",
+                        "number":  null,
+                        "title":  "Datenbanksysteme",
+                        "abbreviation":  null,
+                        "courseType":  "UEBUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  35,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "vogt",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf3"
+                                      ],
+                        "parentId":  "e3"
+                    },
+                    {
+                        "id":  "e5",
+                        "number":  null,
+                        "title":  "Software Engineering",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  3,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  140,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "yilmaz",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf3"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e6",
+                        "number":  null,
+                        "title":  "Rechnernetze",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  140,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "krueger",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf3"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e7",
+                        "number":  null,
+                        "title":  "Rechnernetze",
+                        "abbreviation":  null,
+                        "courseType":  "PRAKTIKUM",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  20,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "braun",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf3"
+                                      ],
+                        "parentId":  "e6"
+                    },
+                    {
+                        "id":  "e8",
+                        "number":  null,
+                        "title":  "Theoretische Informatik",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  140,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "wolf",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf3"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e9",
+                        "number":  null,
+                        "title":  "Theoretische Informatik",
+                        "abbreviation":  null,
+                        "courseType":  "UEBUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  35,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "vogt",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf3"
+                                      ],
+                        "parentId":  "e8"
+                    },
+                    {
+                        "id":  "e10",
+                        "number":  null,
+                        "title":  "Einführung in die Programmierung",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  180,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "becker",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf1"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e11",
+                        "number":  null,
+                        "title":  "Mathematik I",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  4,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  180,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "neumann",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf1"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e12",
+                        "number":  null,
+                        "title":  "Programmierung",
+                        "abbreviation":  null,
+                        "courseType":  "UEBUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  36,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "vogt",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf1"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e13",
+                        "number":  null,
+                        "title":  "Technische Informatik",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  180,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "krueger",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf1"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e14",
+                        "number":  null,
+                        "title":  "Mathematik I",
+                        "abbreviation":  null,
+                        "courseType":  "UEBUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  40,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "braun",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf1"
+                                      ],
+                        "parentId":  "e11"
+                    },
+                    {
+                        "id":  "e15",
+                        "number":  null,
+                        "title":  "Künstliche Intelligenz",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  110,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "yilmaz",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf5"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e16",
+                        "number":  null,
+                        "title":  "IT-Sicherheit",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  110,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "wolf",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf5"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e17",
+                        "number":  null,
+                        "title":  "Projektseminar",
+                        "abbreviation":  null,
+                        "courseType":  "SEMINAR",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "block",
+                        "weeks":  [
+                                      1,
+                                      2,
+                                      3
+                                  ],
+                        "expectedParticipants":  24,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "hartmann",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf5"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e18",
+                        "number":  null,
+                        "title":  "Compilerbau",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  60,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "becker",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "inf5"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e19",
+                        "number":  null,
+                        "title":  "Grundlagen der BWL",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  90,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "neumann",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "winf1"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e20",
+                        "number":  null,
+                        "title":  "Wirtschaftsinformatik I",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  90,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "hartmann",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "winf1"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e21",
+                        "number":  null,
+                        "title":  "Programmierung",
+                        "abbreviation":  null,
+                        "courseType":  "UEBUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  24,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "vogt",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "winf1"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e22",
+                        "number":  null,
+                        "title":  "Geschäftsprozessmanagement",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  70,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "neumann",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "winf3"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e23",
+                        "number":  null,
+                        "title":  "ERP-Systeme",
+                        "abbreviation":  null,
+                        "courseType":  "PRAKTIKUM",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  16,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "braun",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "winf3"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e24",
+                        "number":  null,
+                        "title":  "Machine Learning",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  45,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "yilmaz",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "ds1"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e25",
+                        "number":  null,
+                        "title":  "Statistik",
+                        "abbreviation":  null,
+                        "courseType":  "VORLESUNG",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  45,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "neumann",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "ds1"
+                                      ],
+                        "parentId":  null
+                    },
+                    {
+                        "id":  "e26",
+                        "number":  null,
+                        "title":  "Big Data",
+                        "abbreviation":  null,
+                        "courseType":  "PRAKTIKUM",
+                        "sws":  2,
+                        "groups":  1,
+                        "kind":  "weekly",
+                        "weeks":  [
+
+                                  ],
+                        "expectedParticipants":  20,
+                        "maxParticipants":  null,
+                        "language":  "DEUTSCH",
+                        "lecturers":  [
+                                          {
+                                              "lecturerId":  "krueger",
+                                              "swsShare":  null,
+                                              "order":  1,
+                                              "responsible":  true
+                                          }
+                                      ],
+                        "cohortIds":  [
+                                          "ds1"
+                                      ],
+                        "parentId":  null
+                    }
+                ],
+    "sessions":  [
+                     {
+                         "id":  "e1-g1p1",
+                         "courseId":  "e1",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  0,
+                                           "slot":  1,
+                                           "roomId":  "a-1.02"
+                                       }
+                     },
+                     {
+                         "id":  "e2-g1p1",
+                         "courseId":  "e2",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  2,
+                                           "slot":  3,
+                                           "roomId":  "a-2.14"
+                                       }
+                     },
+                     {
+                         "id":  "e2-g2p1",
+                         "courseId":  "e2",
+                         "group":  2,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e2-g3p1",
+                         "courseId":  "e2",
+                         "group":  3,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e2-g4p1",
+                         "courseId":  "e2",
+                         "group":  4,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e3-g1p1",
+                         "courseId":  "e3",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  1,
+                                           "slot":  1,
+                                           "roomId":  "a-1.02"
+                                       }
+                     },
+                     {
+                         "id":  "e4-g1p1",
+                         "courseId":  "e4",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e5-g1p1",
+                         "courseId":  "e5",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e5-g1p2",
+                         "courseId":  "e5",
+                         "group":  1,
+                         "part":  2,
+                         "sws":  1,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e6-g1p1",
+                         "courseId":  "e6",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  3,
+                                           "slot":  0,
+                                           "roomId":  "a-1.01"
+                                       }
+                     },
+                     {
+                         "id":  "e7-g1p1",
+                         "courseId":  "e7",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e8-g1p1",
+                         "courseId":  "e8",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  3,
+                                           "slot":  2,
+                                           "roomId":  "a-1.02"
+                                       }
+                     },
+                     {
+                         "id":  "e9-g1p1",
+                         "courseId":  "e9",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e10-g1p1",
+                         "courseId":  "e10",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  0,
+                                           "slot":  0,
+                                           "roomId":  "c-0.01"
+                                       }
+                     },
+                     {
+                         "id":  "e11-g1p1",
+                         "courseId":  "e11",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  1,
+                                           "slot":  0,
+                                           "roomId":  "c-0.01"
+                                       }
+                     },
+                     {
+                         "id":  "e11-g1p2",
+                         "courseId":  "e11",
+                         "group":  1,
+                         "part":  2,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e12-g1p1",
+                         "courseId":  "e12",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  2,
+                                           "slot":  1,
+                                           "roomId":  "b-0.08"
+                                       }
+                     },
+                     {
+                         "id":  "e13-g1p1",
+                         "courseId":  "e13",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  2,
+                                           "slot":  0,
+                                           "roomId":  "c-0.01"
+                                       }
+                     },
+                     {
+                         "id":  "e14-g1p1",
+                         "courseId":  "e14",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e15-g1p1",
+                         "courseId":  "e15",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  0,
+                                           "slot":  3,
+                                           "roomId":  "a-1.02"
+                                       }
+                     },
+                     {
+                         "id":  "e16-g1p1",
+                         "courseId":  "e16",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  1,
+                                           "slot":  2,
+                                           "roomId":  "c-1.10"
+                                       }
+                     },
+                     {
+                         "id":  "e17-g1p1",
+                         "courseId":  "e17",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  4,
+                                           "slot":  1,
+                                           "roomId":  "a-2.16"
+                                       }
+                     },
+                     {
+                         "id":  "e18-g1p1",
+                         "courseId":  "e18",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  null
+                     },
+                     {
+                         "id":  "e19-g1p1",
+                         "courseId":  "e19",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  0,
+                                           "slot":  2,
+                                           "roomId":  "a-1.01"
+                                       }
+                     },
+                     {
+                         "id":  "e20-g1p1",
+                         "courseId":  "e20",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  3,
+                                           "slot":  1,
+                                           "roomId":  "a-1.02"
+                                       }
+                     },
+                     {
+                         "id":  "e21-g1p1",
+                         "courseId":  "e21",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  1,
+                                           "slot":  3,
+                                           "roomId":  "b-0.09"
+                                       }
+                     },
+                     {
+                         "id":  "e22-g1p1",
+                         "courseId":  "e22",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  2,
+                                           "slot":  2,
+                                           "roomId":  "c-3.01"
+                                       }
+                     },
+                     {
+                         "id":  "e23-g1p1",
+                         "courseId":  "e23",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  4,
+                                           "slot":  3,
+                                           "roomId":  "b-1.21"
+                                       }
+                     },
+                     {
+                         "id":  "e24-g1p1",
+                         "courseId":  "e24",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  1,
+                                           "slot":  1,
+                                           "roomId":  "c-3.01"
+                                       }
+                     },
+                     {
+                         "id":  "e25-g1p1",
+                         "courseId":  "e25",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  3,
+                                           "slot":  3,
+                                           "roomId":  "c-3.02"
+                                       }
+                     },
+                     {
+                         "id":  "e26-g1p1",
+                         "courseId":  "e26",
+                         "group":  1,
+                         "part":  1,
+                         "sws":  2,
+                         "placement":  {
+                                           "day":  4,
+                                           "slot":  2,
+                                           "roomId":  "b-1.20"
+                                       }
+                     }
+                 ]
+}
