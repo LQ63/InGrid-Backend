@@ -12,13 +12,21 @@ import ingrid.http.Params
 import ingrid.http.Params.*
 import ingrid.scheduling.{ConflictRules, Projections}
 
+/** Equipment in wire form. The domain field is called `kind`, the API calls it `type` -
+  * the same renaming the room itself goes through.
+  */
+final case class RoomEquipmentDto(`type`: EquipmentType, count: Option[Int])
+object RoomEquipmentDto:
+  given Encoder[RoomEquipmentDto] = deriveEncoder
+  def of(e: RoomEquipment): RoomEquipmentDto = RoomEquipmentDto(e.kind, e.count)
+
 final case class RoomDto(
     id: String,
     name: String,
     building: Building,
     `type`: RoomType,
     capacity: Int,
-    equipment: List[RoomEquipment],
+    equipment: List[RoomEquipmentDto],
     managed: Boolean,
     department: Option[String],
     usedSlots: Int,
@@ -34,7 +42,7 @@ object RoomDto:
       building = room.building,
       `type` = room.kind,
       capacity = room.capacity,
-      equipment = room.equipment,
+      equipment = room.equipment.map(RoomEquipmentDto.of),
       managed = room.managed,
       department = room.department,
       usedSlots = Projections.usedSlots(s, room.id, termId),

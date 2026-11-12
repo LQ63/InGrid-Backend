@@ -24,12 +24,12 @@ final class RoomRoutesSpec extends ApiSpec:
     "return the equipment typed with count" in withApi { api =>
       val b008 = api.get("/rooms").items.find(_.hcursor.get[String]("id").value == "b-0.08").value
       val eq   = b008.hcursor.downField("equipment").focus.value.asArray.value
-      val ws   = eq.find(_.hcursor.get[String]("kind").value == "WORKSTATION").value
+      val ws   = eq.find(_.hcursor.get[String]("type").value == "WORKSTATION").value
       ws.hcursor.get[Int]("count").value shouldBe 36
       // JA_NEIN equipment deliberately has no count.
       val c001 = api.get("/rooms").items.find(_.hcursor.get[String]("id").value == "c-0.01").value
       val mic = c001.hcursor.downField("equipment").focus.value.asArray.value
-        .find(_.hcursor.get[String]("kind").value == "STANDMIKROFON").value
+        .find(_.hcursor.get[String]("type").value == "STANDMIKROFON").value
       mic.hcursor.downField("count").focus.value.isNull shouldBe true
     }
 
