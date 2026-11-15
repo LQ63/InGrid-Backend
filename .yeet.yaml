@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/monkescience/yeet/main/yeet.schema.json
+
+targets:
+  backend:
+    type: path
+    path: .
+    tag_prefix: v
+
+version_files:
+  - pom.xml

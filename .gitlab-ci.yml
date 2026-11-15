@@ -46,7 +46,9 @@ test:
 # ------------------------------------------------------------------------------
 release:
   stage: release
-  image: ghcr.io/monkescience/yeet:latest
+  image:
+    name: ghcr.io/monkescience/yeet:latest
+    entrypoint: [""]
   variables:
     GIT_DEPTH: 0
   script:
