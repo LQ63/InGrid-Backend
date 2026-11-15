@@ -70,6 +70,9 @@ build-container:
   script:
     - export VERSION="${CI_COMMIT_TAG#v}"
     - export API_SPEC_VERSION=$(sed -n 's/.*<api.spec.version>\(.*\)<\/api.spec.version>.*/\1/p' pom.xml)
+    - echo "CANDIDATE_BACKEND_API_VERSION=${API_SPEC_VERSION}" > "${CI_PROJECT_DIR}/deploy.env"
+    - echo "CANDIDATE_BACKEND_IMAGE_TAG=${CI_COMMIT_TAG}" >> "${CI_PROJECT_DIR}/deploy.env"
+    - echo "CANDIDATE_BACKEND_VERSION=${CI_COMMIT_TAG}" >> "${CI_PROJECT_DIR}/deploy.env"
     - >-
       /kaniko/executor
       --context "${CI_PROJECT_DIR}"
@@ -78,6 +81,9 @@ build-container:
       --destination "${CI_REGISTRY_IMAGE}:latest"
       --build-arg "API_VERSION=${API_SPEC_VERSION}"
       --label "de.htwg.ingrid.api-version=${API_SPEC_VERSION}"
+  artifacts:
+    reports:
+      dotenv: deploy.env
   rules:
     - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
 
@@ -86,13 +92,16 @@ build-container:
 # ------------------------------------------------------------------------------
 trigger-deployment:
   stage: trigger-deployment
+  needs:
+    - job: build-container
+      artifacts: true
   trigger:
     project: ingrid.in.htwg/deployment
     strategy: depend
+    forward:
+      pipeline_variables: true
+      yaml_variables: true
   variables:
     TRIGGER_SOURCE: "backend"
-    CANDIDATE_BACKEND_IMAGE_TAG: "$CI_COMMIT_TAG"
-    CANDIDATE_BACKEND_VERSION: "$CI_COMMIT_TAG"
-    CANDIDATE_BACKEND_API_VERSION: "0.3.0"
   rules:
     - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
