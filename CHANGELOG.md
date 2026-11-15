@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.1.2](https://gitlab.com/ingrid.in.htwg/backend/-/compare/v0.1.1...v0.1.2) (2026-11-15)
+
+### Bug Fixes
+
+- **ci:** declare multi-project variables directly in trigger job ([7ade6e5](https://gitlab.com/ingrid.in.htwg/backend/-/commit/7ade6e576ef182622f13c63817c51373c8e5a512))
+
 ## [v0.1.1](https://gitlab.com/ingrid.in.htwg/backend/-/compare/v0.1.0...v0.1.1) (2026-11-15)
 
 ### Features
