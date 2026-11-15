@@ -13,7 +13,7 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>21</maven.compiler.release>
-    <api.spec.version>0.3.0</api.spec.version> <!-- x-yeet-version -->
+    <api.spec.version>0.3.0</api.spec.version>
 
     <!-- Scala 3: the binary version is part of every artifactId suffix (_3).
          In sbt the %%-operator does this, in Maven it has to be written out. -->
