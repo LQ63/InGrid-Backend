@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.1.1](https://gitlab.com/ingrid.in.htwg/backend/-/compare/v0.1.0...v0.1.1) (2026-11-15)
+
+### Features
+
+- **ci:** forward both release image tag and API spec version to deployment ([0bb6d54](https://gitlab.com/ingrid.in.htwg/backend/-/commit/0bb6d54415c114d504838ed9ff698f74864dfb49))
+
 ## v0.1.0 (2026-11-15)
 
 ### ⚠ BREAKING CHANGES
