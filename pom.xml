@@ -6,7 +6,7 @@
 
   <groupId>de.htwg.ingrid</groupId>
   <artifactId>ingrid-backend</artifactId>
-  <version>0.1.1</version> <!-- x-yeet-version -->
+  <version>0.1.2</version> <!-- x-yeet-version -->
   <packaging>jar</packaging>
   <name>ingrid-backend</name>
 
