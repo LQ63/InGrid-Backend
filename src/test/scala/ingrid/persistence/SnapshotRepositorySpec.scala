@@ -6,6 +6,7 @@ import doobie.implicits.*
 import org.scalatest.{EitherValues, OptionValues}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import ingrid.Main
 import ingrid.commons.*
 
 /** Contract of the persistence port (ADR-0008).
@@ -163,6 +164,22 @@ final class SnapshotRepositorySpec extends AnyWordSpec with Matchers with Option
         _      <- transactor.use(corrupt.transact(_))
         thrown <- repo.load(Scope.All).attempt
       yield thrown.left.value.getMessage.should(include("TermType"))
+    }
+  }
+
+  "The entry point" should {
+
+    // Both starts in one test on purpose: the second one must find what the first one wrote, and
+    // it is the only path that migrates without dropping the schema first.
+    "take its store from the database and import the demo data only once" in {
+      val env = sys.env
+      if config.isEmpty then cancel(s"${Database.urlVar} nicht gesetzt - PostgreSQL-Tests übersprungen")
+
+      val fresh    = Main.storeFrom(env + (Database.resetVar -> "true")).use(_.read).unsafeRunSync()
+      val restart  = Main.storeFrom(env - Database.resetVar).use(_.read).unsafeRunSync()
+
+      fresh shouldBe seed
+      restart shouldBe seed
     }
   }
 
