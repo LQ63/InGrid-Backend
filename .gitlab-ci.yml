@@ -28,8 +28,19 @@ secret_detection:
 test:
   stage: test
   image: maven:3.9-eclipse-temurin-21-alpine
+  # The persistence tests run against a real PostgreSQL (ADR-0008). A service container needs no
+  # privileged runner, unlike Testcontainers - which is why the pipeline uses this instead.
+  services:
+    - name: postgres:17-alpine
+      alias: postgres
   variables:
     MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+    POSTGRES_DB: ingrid
+    POSTGRES_USER: ingrid
+    POSTGRES_PASSWORD: ingrid
+    INGRID_DB_URL: "jdbc:postgresql://postgres:5432/ingrid"
+    INGRID_DB_USER: ingrid
+    INGRID_DB_PASSWORD: ingrid
   cache:
     key: "maven-${CI_COMMIT_REF_SLUG}"
     paths:

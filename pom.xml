@@ -22,6 +22,15 @@
 
     <http4s.version>0.23.38</http4s.version>
     <circe.version>0.14.17</circe.version>
+    <doobie.version>1.0.0-RC12</doobie.version>
+    <flyway.version>13.12.2</flyway.version>
+    <!-- doobie and http4s bring different versions of the cats-effect and fs2 modules; the
+         versions are pinned below because a mixed runtime deadlocks (see dependencyManagement). -->
+    <cats-effect.version>3.7.1</cats-effect.version>
+    <fs2.version>3.14.0</fs2.version>
+    <!-- logback 1.6 implements the slf4j 2.0 API; doobie-hikari asks for the 1.7 API, which would
+         win by resolution order and disable logging entirely. -->
+    <slf4j.version>2.0.17</slf4j.version>
     <logback.version>1.6.6</logback.version>
     <scalatest.version>3.2.20</scalatest.version>
     <archunit.version>1.5.1</archunit.version>
@@ -33,6 +42,47 @@
 
     <main.class>ingrid.Main</main.class>
   </properties>
+
+  <!-- Effect runtime alignment.
+       Maven's "nearest wins" resolution happily mixes module versions of the same library:
+       doobie pulls cats-effect-std 3.7.1 and fs2-core 3.14.0, http4s cats-effect 3.7.0 and
+       fs2-io 3.12.2. The result compiles and then hangs - a split cats-effect runtime parks all
+       worker threads, so the ember server never becomes reachable. Both libraries are binary
+       compatible within their series, so all modules are pinned to one version each. -->
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.typelevel</groupId>
+        <artifactId>cats-effect_${scala.binary.version}</artifactId>
+        <version>${cats-effect.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.typelevel</groupId>
+        <artifactId>cats-effect-kernel_${scala.binary.version}</artifactId>
+        <version>${cats-effect.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.typelevel</groupId>
+        <artifactId>cats-effect-std_${scala.binary.version}</artifactId>
+        <version>${cats-effect.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>co.fs2</groupId>
+        <artifactId>fs2-core_${scala.binary.version}</artifactId>
+        <version>${fs2.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>co.fs2</groupId>
+        <artifactId>fs2-io_${scala.binary.version}</artifactId>
+        <version>${fs2.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-api</artifactId>
+        <version>${slf4j.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
 
   <dependencies>
     <dependency>
@@ -71,6 +121,35 @@
       <groupId>io.circe</groupId>
       <artifactId>circe-parser_${scala.binary.version}</artifactId>
       <version>${circe.version}</version>
+    </dependency>
+
+    <!-- Persistence (ADR-0008). doobie-postgres pulls in the JDBC driver, doobie-hikari the pool. -->
+    <dependency>
+      <groupId>org.tpolecat</groupId>
+      <artifactId>doobie-core_${scala.binary.version}</artifactId>
+      <version>${doobie.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.tpolecat</groupId>
+      <artifactId>doobie-postgres_${scala.binary.version}</artifactId>
+      <version>${doobie.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.tpolecat</groupId>
+      <artifactId>doobie-hikari_${scala.binary.version}</artifactId>
+      <version>${doobie.version}</version>
+    </dependency>
+
+    <!-- Schema migrations. Flyway 13 splits the PostgreSQL support into its own artifact. -->
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-core</artifactId>
+      <version>${flyway.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.flywaydb</groupId>
+      <artifactId>flyway-database-postgresql</artifactId>
+      <version>${flyway.version}</version>
     </dependency>
 
     <dependency>

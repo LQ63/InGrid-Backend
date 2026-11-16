@@ -16,6 +16,7 @@ Implementiert die 24 Endpunkte aus [`docs/message.txt`](docs/message.txt) bzw.
 | Sprache | Scala **3.9.0** (aktuelle LTS-Linie) |
 | HTTP | http4s **0.23.38** (Ember-Server, funktionaler Stil auf Cats Effect) |
 | JSON | circe **0.14.17** |
+| Persistenz | PostgreSQL via doobie **1.0.0-RC12**, Migrationen mit Flyway **13.12.2** (ADR-0008) |
 | Logging | Logback **1.6.6** |
 | Build | Maven **3.9+** |
 
@@ -43,6 +44,10 @@ Konfiguration über Umgebungsvariablen (optional):
 | :--- | :--- | :--- |
 | `INGRID_PORT` | `8080` | HTTP-Port |
 | `INGRID_HOST` | `0.0.0.0` | Bind-Adresse |
+| `INGRID_DB_URL` | – | JDBC-URL der PostgreSQL-Datenbank. Ohne diese Variable läuft der Zustand nur im Speicher. |
+| `INGRID_DB_USER` | `ingrid` | Datenbank-Benutzer |
+| `INGRID_DB_PASSWORD` | – | Datenbank-Passwort |
+| `INGRID_DB_RESET` | `false` | Mit `true` wird das Schema beim Start verworfen und neu angelegt – so kommen die Demodaten für eine Vorführung zurück. |
 
 CORS ist für alle Origins offen, damit das Angular-Frontend von einem anderen Port zugreifen kann.
 
@@ -79,13 +84,37 @@ gesetzt sein:
 
 ## Datenhaltung
 
-Der Zustand liegt **im Speicher** (`Ref[IO, Snapshot]`, thread-sicher) und wird beim Start aus
-[`src/main/resources/seed/raumplanung-mockdata.json`](src/main/resources/seed/raumplanung-mockdata.json)
-geladen – dem Demodatensatz aus dem API-Paket (13 Räume, 8 Dozierende, 6 Semester, 3 Pläne,
-26 Veranstaltungen). Änderungen über `POST`/`PUT`/`DELETE` gelten bis zum Neustart.
+Quelle der Wahrheit ist **PostgreSQL** (ADR-0008). Der komplette Zustand wird beim Start in einen
+`Snapshot` geladen und im Speicher gehalten; Lesezugriffe gehen nie an die Datenbank, jede
+Mutation schreibt in einer Transaktion und veröffentlicht den neuen Snapshot erst nach dem
+Commit (`commons/Store.scala`). Der Store ist damit ein einzelner Schreiber – das hält auch die
+ID-Vergabe der Routen (`max(id) + 1`) rennfrei.
 
-Die Datenbank-Entscheidung ist laut Dokumentation noch offen; der Zugriff ist in
-`commons/Store.scala` gekapselt, sodass später eine Persistenz dahinter gelegt werden kann.
+Grund für den gehaltenen Snapshot: die Planungsregeln (`ConflictRules`, `Projections`) sind reine
+Funktionen über den **gesamten** Zustand – eine Drag-Vorschau prüft 30 Tag/Slot-Kombinationen in
+einem Request. Die Zwischenschicht bleibt austauschbar, solange niemand außer dem Store einen
+Snapshot über einen Request hinaus hält; ein ArchUnit-Test sichert das ab.
+
+Ist `INGRID_DB_URL` **nicht** gesetzt, läuft alles wie bisher nur im Speicher – das ist der Modus
+für `mvn exec:java` und den Mock-Server des Frontends. Änderungen gelten dann bis zum Neustart.
+
+Eine leere Datenbank wird beim ersten Start einmalig aus
+[`src/main/resources/seed/demodata-v3.json`](src/main/resources/seed/demodata-v3.json) gefüllt;
+danach überlebt der Zustand den Neustart. Das Schema liegt in
+[`src/main/resources/db/migration`](src/main/resources/db/migration) und wird beim Start von
+Flyway angewendet.
+
+Lokale Datenbank:
+
+```bash
+docker compose up -d db
+export INGRID_DB_URL=jdbc:postgresql://localhost:5433/ingrid
+export INGRID_DB_USER=ingrid INGRID_DB_PASSWORD=ingrid
+mvn exec:java
+```
+
+Die PostgreSQL-Tests laufen nur mit gesetztem `INGRID_DB_URL`; ohne Datenbank melden sie sich als
+*canceled*, nicht als grün.
 
 **Abgeleitete Felder werden nie gespeichert, sondern bei jedem Lesezugriff berechnet:**
 `conflicts[]`, `usedSlots`, `placedCount`, `eventCount`, `conflictCount`, `eventCount` der
@@ -103,11 +132,15 @@ src/main/scala/ingrid/
 │   ├── Model.scala            #   Entitäten, Enums, Zeitraster (Grid)
 │   ├── Dto.scala              #   slice-übergreifende Wire-DTOs (Refs, Conflict, Schedule)
 │   ├── Json.scala             #   Codecs der Basistypen
-│   ├── Store.scala            #   Snapshot + thread-sicherer In-Memory-Store
+│   ├── Store.scala            #   Snapshot, Store und Persistenz-Port (SnapshotRepository)
 │   ├── Seed.scala             #   Laden der Demodaten (API-Form -> Domänenform)
 │   ├── Search.scala           #   Freitextsuche für `q`
 │   ├── Clock.scala            #   Zeitstempel für `updatedAt`
 │   └── ApiError.scala         #   fachlicher Fehler mit HTTP-Status
+├── persistence/               # Adapter hinter dem Port; nur Main kennt ihn (ADR-0008)
+│   ├── Database.scala         #   Konfiguration, Flyway-Migration, Connection-Pool
+│   ├── PostgresRepository.scala #  Laden und Schreiben des Snapshots
+│   └── Rows.scala             #   Spaltenabbildung der Enums
 ├── http/                      # Web-Querschnitt
 │   ├── Params.scala           #   Query-Parameter-Decoder
 │   └── Responses.scala        #   Fehler -> JSON (`Error`-Schema)

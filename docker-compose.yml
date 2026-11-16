@@ -1,0 +1,33 @@
+# Local development database (ADR-0008).
+#
+# Only the database - the backend itself runs via `mvn exec:java` so that a rebuild does not need
+# a container. The deployed stack lives in the deployment repository.
+#
+#   docker compose up -d db
+#   export INGRID_DB_URL=jdbc:postgresql://localhost:5433/ingrid
+#   export INGRID_DB_USER=ingrid INGRID_DB_PASSWORD=ingrid
+#
+# Host port 5433 instead of 5432: a locally installed PostgreSQL usually holds 5432, and on
+# Windows parts of the ephemeral range are reserved by Hyper-V.
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: ingrid-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ingrid
+      POSTGRES_USER: ingrid
+      POSTGRES_PASSWORD: ingrid
+    ports:
+      - "5433:5432"
+    volumes:
+      - ingrid-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ingrid -d ingrid"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  ingrid-db-data:

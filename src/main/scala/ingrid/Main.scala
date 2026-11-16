@@ -8,6 +8,7 @@ import org.http4s.server.middleware.CORS
 import org.slf4j.LoggerFactory
 import ingrid.commons.Store
 import ingrid.http.Responses
+import ingrid.persistence.Database
 
 /** Entry point of the prototype backend. Base URL `/api/v1`. */
 object Main extends IOApp:
@@ -16,19 +17,34 @@ object Main extends IOApp:
 
   override def run(args: List[String]): IO[ExitCode] = serveForever(sys.env)
 
-  /** Loads the demo data and serves requests until the process is terminated.
+  /** Loads the state and serves requests until the process is terminated.
     *
     * The environment is passed in instead of being read directly, so that startup stays testable.
     */
   def serveForever(env: Map[String, String]): IO[ExitCode] =
-    for
-      store <- Store.seeded
-      _     <- IO(log.info("Demodaten geladen"))
-      code <- server(store, hostFrom(env), portFrom(env)).use { running =>
+    storeFrom(env).use { store =>
+      server(store, hostFrom(env), portFrom(env)).use { running =>
         IO(log.info(s"INgrid-Backend erreichbar unter ${running.baseUri}api/v1")) *>
           IO.never.as(ExitCode.Success)
       }
-    yield code
+    }
+
+  /** The store, persisted when `INGRID_DB_URL` is set and in memory otherwise (ADR-0008). */
+  def storeFrom(env: Map[String, String]): Resource[IO, Store] =
+    Database.configFrom(env) match
+      case None =>
+        Resource.eval(
+          Store.seeded.flatTap(_ =>
+            IO(log.warn("Keine Datenbank konfiguriert - Demodaten nur im Speicher, Änderungen sind flüchtig"))
+          )
+        )
+      case Some(config) =>
+        Database.repository(config).evalMap(Store.persisted).evalMap { (store, imported) =>
+          val message =
+            if imported then "Leere Datenbank - Demodaten importiert"
+            else "Zustand aus der Datenbank geladen"
+          IO(log.info(message)).as(store)
+        }
 
   /** The runnable server - started the same way in tests. */
   def server(store: Store, bindHost: Host, bindPort: Port): Resource[IO, Server] =

@@ -1,6 +1,7 @@
 package ingrid.commons
 
 import cats.effect.{IO, Ref}
+import cats.effect.std.Mutex
 
 /** Complete state of the prototype.
   *
@@ -101,6 +102,9 @@ final case class Snapshot(
     withCourses(courses.map(x => if x.id == c.id then c else x))
 
 object Snapshot:
+  val empty: Snapshot =
+    Snapshot(Nil, Map.empty, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil)
+
   def from(data: SeedData): Snapshot =
     Snapshot(
       terms = data.terms,
@@ -115,31 +119,86 @@ object Snapshot:
       sessions = data.sessions
     )
 
-/** Thread-safe in-memory store.
+/** How much of the state a load covers (ADR-0008).
   *
-  * The database decision is still open (cf. architecture docs) - the store encapsulates access so
-  * that persistence can be put behind it later.
+  * Only `All` exists today. The parameter is there so that loading a single term - once the
+  * retention period keeps ten semesters around - stays a `WHERE` clause instead of a redesign.
   */
-final class Store(ref: Ref[IO, Snapshot]):
+enum Scope:
+  case All
+
+/** Persistence port: the whole state in, the whole state out.
+  *
+  * Deliberately free of any driver type so that `commons` keeps its one-way dependencies
+  * (ADR-0002). The implementation lives in `ingrid.persistence` and is wired in `Main`.
+  */
+trait SnapshotRepository:
+
+  /** `None` means "nothing stored yet" - the caller then imports the demo data. */
+  def load(scope: Scope): IO[Option[Snapshot]]
+
+  /** Writes `next` durably. `previous` is unused by the full-overwrite implementation and is
+    * passed so that a later diffing implementation needs no signature change.
+    */
+  def save(previous: Snapshot, next: Snapshot): IO[Unit]
+
+object SnapshotRepository:
+  /** Keeps the state in the process only - used by the test suite and by `mvn exec:java`
+    * without a configured database.
+    */
+  val inMemory: SnapshotRepository = new SnapshotRepository:
+    def load(scope: Scope): IO[Option[Snapshot]]           = IO.none
+    def save(previous: Snapshot, next: Snapshot): IO[Unit] = IO.unit
+
+/** Thread-safe store over the current [[Snapshot]], backed by a [[SnapshotRepository]].
+  *
+  * Reads are served from memory; every write goes to the repository first and is only published
+  * afterwards. The mutex makes the store a single writer, which is also what keeps the
+  * `max(id) + 1` ID scheme of the routes race-free.
+  */
+final class Store(ref: Ref[IO, Snapshot], lock: Mutex[IO], repo: SnapshotRepository):
 
   def read: IO[Snapshot] = ref.get
 
   /** Read access that may throw domain errors as `ApiError`. */
   def query[A](f: Snapshot => A): IO[A] = ref.get.flatMap(s => IO(f(s)))
 
-  /** Atomic read-modify-write. If `f` throws an `ApiError`, the state stays unchanged. */
+  /** Atomic read-modify-write.
+    *
+    * If `f` throws an `ApiError` nothing is written and the state stays unchanged; the same holds
+    * if persisting fails, because the new snapshot is published only after a successful `save`.
+    */
   def mutate[A](f: Snapshot => (Snapshot, A)): IO[A] =
-    ref
-      .modify { s =>
-        try
-          val (next, a) = f(s)
-          (next, IO.pure(a))
-        catch case e: ApiError => (s, IO.raiseError[A](e))
-      }
-      .flatten
+    lock.lock.surround {
+      for
+        current   <- ref.get
+        (next, a) <- IO(f(current))
+        _         <- repo.save(current, next)
+        _         <- ref.set(next)
+      yield a
+    }
 
 object Store:
-  def seeded: IO[Store] =
-    Seed.load.map(Snapshot.from).flatMap(Ref.of[IO, Snapshot]).map(new Store(_))
 
-  def of(snapshot: Snapshot): IO[Store] = Ref.of[IO, Snapshot](snapshot).map(new Store(_))
+  /** Demo data in memory, without persistence. */
+  def seeded: IO[Store] = Seed.load.map(Snapshot.from).flatMap(of)
+
+  def of(snapshot: Snapshot): IO[Store] = make(snapshot, SnapshotRepository.inMemory)
+
+  def make(snapshot: Snapshot, repo: SnapshotRepository): IO[Store] =
+    for
+      ref  <- Ref.of[IO, Snapshot](snapshot)
+      lock <- Mutex[IO]
+    yield new Store(ref, lock, repo)
+
+  /** The persisted state, or the demo data imported once into an empty database. */
+  def persisted(repo: SnapshotRepository): IO[(Store, Boolean)] =
+    repo.load(Scope.All).flatMap {
+      case Some(stored) => make(stored, repo).map(_ -> false)
+      case None =>
+        for
+          seeded <- Seed.load.map(Snapshot.from)
+          _      <- repo.save(Snapshot.empty, seeded)
+          store  <- make(seeded, repo)
+        yield store -> true
+    }

@@ -5,10 +5,11 @@ import com.tngtech.archunit.core.domain.{JavaClass, JavaClasses}
 import com.tngtech.archunit.core.domain.JavaClass.Predicates.{resideInAnyPackage, simpleNameStartingWith}
 import com.tngtech.archunit.core.importer.{ClassFileImporter, ImportOption}
 import com.tngtech.archunit.lang.ArchRule
-import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.{classes, noClasses}
+import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.{classes, noClasses, noFields}
 import com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import ingrid.commons.Snapshot
 
 /** Architecture guardrails from ADR-0002 (vertical slices) and ADR-0005 (ArchUnit), checked on the
   * bytecode produced by `scalac`.
@@ -19,6 +20,8 @@ import org.scalatest.wordspec.AnyWordSpec
   *   - `ingrid` (root): composition root (`Api`, `Main`) - the only place that knows every slice.
   *   - `ingrid.commons`: shared base types, no business logic, knows no other package.
   *   - `ingrid.http`: web cross-cutting concerns (parameters, error mapping), knows no slice.
+  *   - `ingrid.persistence`: the adapter behind the `SnapshotRepository` port (ADR-0008); only the
+  *     composition root may know it, so the database stays replaceable.
   *   - `ingrid.scheduling`: core slice, its public interface is used by the feature slices.
   *   - feature slices: `masterdata`, `rooms`, `lecturers`, `cohorts`, `plans`, `courses`.
   *
@@ -57,7 +60,8 @@ final class ArchitectureSpec extends AnyWordSpec with Matchers:
         "ingrid.lecturers",
         "ingrid.cohorts",
         "ingrid.plans",
-        "ingrid.courses"
+        "ingrid.courses",
+        "ingrid.persistence"
       )
       packages should contain noneOf ("ingrid.api", "ingrid.support", "ingrid.architecture", "ingrid.bdd")
     }
@@ -130,6 +134,44 @@ final class ArchitectureSpec extends AnyWordSpec with Matchers:
         .should()
         .dependOnClassesThat()
         .resideInAnyPackage(featureSlices*)
+    )
+  }
+
+  "persistence (ADR-0008)" should {
+
+    "be known to the composition root only" in check(
+      noClasses()
+        .that()
+        .resideInAPackage("ingrid..")
+        .and()
+        .resideOutsideOfPackages("ingrid", "ingrid.persistence..")
+        .should()
+        .dependOnClassesThat()
+        .resideInAPackage("ingrid.persistence..")
+        .because("only Main wires the adapter; the slices see the SnapshotRepository port instead")
+    )
+
+    "not depend on any slice or on the composition root" in check(
+      noClasses()
+        .that()
+        .resideInAPackage("ingrid.persistence..")
+        .should()
+        .dependOnClassesThat()
+        .resideInAnyPackage((allSlices :+ "ingrid")*)
+        .because("the adapter knows the domain types in commons and nothing else")
+    )
+
+    // Keeping the snapshot cached is reversible exactly as long as nobody but the store holds one
+    // across requests: a scoped, per-request load then stays a change inside the adapter.
+    // The rule is allowed to match nothing - that is in fact the state it protects.
+    "leave the Snapshot to the store: no field of that type outside commons" in check(
+      noFields()
+        .that()
+        .haveRawType(classOf[Snapshot])
+        .should()
+        .beDeclaredInClassesThat()
+        .resideOutsideOfPackage("ingrid.commons..")
+        .allowEmptyShould(true)
     )
   }
 
